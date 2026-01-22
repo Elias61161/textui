@@ -1,0 +1,785 @@
+@import url("https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap");
+
+:root {
+    --inside-background: radial-gradient(
+        50% 50% at 50% 50%,
+        #006299 0%,
+        #00a3ff 100%
+    );
+    --inside-box-shadow: 0px 0px 22px 0px rgba(0, 163, 255, 0.8);
+    --inside-border: 4px solid #0190e1;
+}
+
+@font-face {
+    font-family: AkrobatBlack;
+    src: url("fonts/Akrobat-Black.ttf");
+}
+
+@font-face {
+    font-family: AkrobatBold;
+    src: url("fonts/Akrobat-Bold.ttf");
+}
+
+@font-face {
+    font-family: AkrobatExtraBold;
+    src: url("fonts/Akrobat-ExtraBold.ttf");
+}
+
+@font-face {
+    font-family: AkrobatLight;
+    src: url("fonts/Akrobat-Light.ttf");
+}
+
+@font-face {
+    font-family: AkrobatExtraLight;
+    src: url("fonts/Akrobat-ExtraLight.ttf");
+}
+
+@font-face {
+    font-family: AkrobatRegular;
+    src: url("fonts/Akrobat-Regular.ttf");
+}
+
+@font-face {
+    font-family: AkrobatSemiBold;
+    src: url("fonts/Akrobat-SemiBold.ttf");
+}
+
+@font-face {
+    font-family: AkrobatThin;
+    src: url("fonts/Akrobat-Thin.ttf");
+}
+
+@font-face {
+    font-family: "Poppins";
+    src: url("fonts/Poppins-Regular.ttf");
+    font-weight: normal;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: "Poppins";
+    src: url("fonts/Poppins-Bold.ttf");
+    font-weight: bold;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: "Poppins";
+    src: url("fonts/Poppins-Italic.ttf");
+    font-weight: normal;
+    font-style: italic;
+}
+
+@font-face {
+    font-family: "Poppins";
+    src: url("fonts/Poppins-BoldItalic.ttf");
+    font-weight: bold;
+    font-style: italic;
+}
+
+* {
+    margin: 0;
+}
+
+body {
+    display: block;
+    padding: 0;
+    margin: 0;
+    user-select: none;
+    background-color: transparent !important;
+    /* overflow: hidden; */
+}
+
+::-webkit-scrollbar {
+    width: 0;
+}
+
+::-webkit-scrollbar-thumb {
+    background: transparent;
+}
+
+#textUI {
+    width: fit-content;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    flex-direction: row;
+    position: absolute;
+    font-family: Poppins;
+    font-weight: 450;
+    gap: 0.5vw;
+}
+
+.ThreeDCircle {
+    width: 40px;
+    height: 40px;
+    position: relative;
+    overflow: hidden;
+    rotate: 45deg;
+}
+
+.ThreeDCircle::before {
+    content: "";
+    position: absolute;
+    inset: -4px;
+    border-radius: 8px;
+    z-index: -1;
+    background: conic-gradient(
+        from var(--angle),
+        var(--c2),
+        var(--background-animate-color) 0.1turn,
+        var(--background-animate-color) 0.15turn,
+        var(--c2) 0.25turn
+    );
+    animation: borderRotate var(--d) linear infinite forwards;
+    mask-composite: exclude;
+    padding: 4px;
+    rotate: 45deg;
+}
+
+.ThreeDCircle {
+    border-radius: 8px;
+}
+
+.ThreeDCircleMain {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 25px;
+    height: 25px;
+    box-shadow: var(--inside-box-shadow);
+    transform: rotate(-45deg);
+    z-index: 1;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) rotate(90deg);
+    background: var(--inside-background);
+    border: var(--inside-border);
+    border-radius: 8px;
+}
+
+.ThreeDTextMain {
+    width: fit-content;
+    height: 3.8%;
+    max-height: 3.8%;
+    position: absolute;
+    /* left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    margin: auto; */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: row;
+    gap: 0.5vw;
+    opacity: 0.7;
+    transform: scale(0.95);
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.ThreeDTextMain.selected3DText {
+    opacity: 1;
+    transform: scale(1.05);
+}
+
+#ThreeDTextMainLeft {
+    width: fit-content;
+    position: relative;
+    color: rgb(255, 255, 255);
+    font-family: Inter, sans-serif;
+    font-optical-sizing: auto;
+    font-weight: 600;
+    font-style: normal;
+    font-variation-settings: "slnt" 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.9vw;
+    padding-left: 0.15vw;
+    padding-right: 0.15vw;
+    margin-top: 2.4%;
+    height: 60px;
+    cursor: pointer;
+    border-width: 4px;
+    border-style: solid;
+    border-color: transparent;
+    border-radius: 10px;
+    outline: none;
+    background: transparent; /* Adjust based on your design */
+    z-index: 1;
+    position: relative;
+    overflow: hidden;
+}
+
+#ThreeDTextMainLeft::before {
+    content: "";
+    position: absolute;
+    inset: -4px;
+    border-radius: 10px;
+    z-index: -1;
+    background: conic-gradient(
+        from var(--angle),
+        var(--c2),
+        var(--background-animate-color) 0.1turn,
+        var(--background-animate-color) 0.15turn,
+        var(--c2) 0.25turn
+    );
+    animation: none;
+    mask-composite: exclude;
+    margin: 4px;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.ThreeDTextMain.selected3DText #ThreeDTextMainLeft::before {
+    opacity: 1;
+    animation: borderRotate var(--d) linear infinite forwards;
+}
+
+div#ThreeDTextMainLeft {
+    width: 55px;
+}
+
+#ThreeDTextMainLeftRed {
+    width: fit-content;
+    height: 100%;
+    position: relative;
+    /* background: radial-gradient(82.81% 82.81% at 50% 50%, rgba(90, 255, 217, 0.00) 35.8%, rgba(90, 255, 217, 0.28) 93.82%), #055C44;
+    box-shadow: 0px 0px 16.8px 0px rgba(255, 255, 255, 0.22) inset; */
+    color: #fff;
+    font-family: Poppins;
+    font-optical-sizing: auto;
+    font-weight: 600;
+    font-style: normal;
+    font-variation-settings: "slnt" 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.9vw;
+    border-image-slice: 27 27 27 27;
+    border-image-width: 20px 20px 20px 20px;
+    border-image-outset: 0px 0px 0px 0px;
+    border-image-repeat: stretch stretch;
+    border-image-source: url("data:image/png;base64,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");
+    border-style: solid;
+    padding-left: 0.15vw;
+    padding-right: 0.15vw;
+}
+
+#ThreeDTextMainLeftInside {
+    position: relative;
+    color: rgb(255, 255, 255);
+    font-optical-sizing: auto;
+    font-style: normal;
+    font-variation-settings: "slnt" 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding-left: 0.5vw;
+    padding-right: 0.5vw;
+    font-family: Poppins;
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 33px;
+    text-align: center;
+    text-underline-position: from-font;
+    text-decoration-skip-ink: none;
+    height: 40px;
+    width: 20px !important;
+    box-shadow: var(--inside-box-shadow);
+    background: var(--inside-background);
+    border-radius: 9px;
+    border: var(--inside-border);
+}
+
+#ThreeDTextMainRight {
+    width: fit-content;
+    height: 60px;
+    position: relative;
+    color: #fff;
+    font-family: Poppins;
+    font-optical-sizing: auto;
+    font-weight: 600;
+    font-style: normal;
+    font-variation-settings: "slnt" 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.9vw;
+    padding-left: 0.15vw;
+    padding-right: 0.15vw;
+    margin-top: 2.4%;
+    border-radius: 10px;
+    cursor: pointer;
+    outline: none;
+    background: transparent; /* Adjust based on your design */
+    z-index: 1;
+    position: relative;
+    overflow: hidden; /* Ensures pseudo-element doesn't overflow */
+}
+
+#ThreeDTextMainRight::before {
+    content: "";
+    position: absolute;
+    inset: -4px;
+    border-radius: 10px;
+    z-index: -1;
+    background: conic-gradient(
+        from var(--angle),
+        var(--c2),
+        var(--background-animate-color) 0.1turn,
+        var(--background-animate-color) 0.15turn,
+        var(--c2) 0.25turn
+    );
+    animation: none;
+    mask-composite: exclude;
+    margin: 4px;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.ThreeDTextMain.selected3DText #ThreeDTextMainRight::before {
+    opacity: 1;
+    animation: borderRotate var(--d) linear infinite forwards;
+}
+
+:root {
+    --d: 5000ms;
+    --angle: 90deg;
+    --gradX: 100%;
+    --gradY: 50%;
+    --background-animate-color: rgba(0, 163, 255, 1);
+    --c2: transparent;
+}
+
+@keyframes borderRotate {
+    100% {
+        --angle: 450deg;
+    }
+}
+
+@property --angle {
+    syntax: "<angle>";
+    initial-value: 90deg;
+    inherits: true;
+}
+
+@property --gradX {
+    syntax: "<percentage>";
+    initial-value: 50%;
+    inherits: true;
+}
+
+@property --gradY {
+    syntax: "<percentage>";
+    initial-value: 0%;
+    inherits: true;
+}
+
+#ThreeDTextMainRightRed {
+    width: fit-content;
+    height: 80%;
+    position: relative;
+    /* background: radial-gradient(82.81% 82.81% at 50% 50%, rgba(90, 255, 217, 0.00) 35.8%, rgba(90, 255, 217, 0.28) 93.82%), #055C44;
+    box-shadow: 0px 0px 16.8px 0px rgba(255, 255, 255, 0.22) inset; */
+    color: #fff;
+    font-family: Poppins;
+    font-optical-sizing: auto;
+    font-weight: 600;
+    font-style: normal;
+    font-variation-settings: "slnt" 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.9vw;
+    border-image-slice: 27 27 27 27;
+    border-image-width: 20px 20px 20px 20px;
+    border-image-outset: 0px 0px 0px 0px;
+    border-image-repeat: stretch stretch;
+    border-image-source: url("data:image/png;base64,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");
+    border-style: solid;
+    padding-left: 0.15vw;
+    padding-right: 0.15vw;
+    margin-top: 2.4%;
+}
+
+#ThreeDTextMainRightInside {
+    position: relative;
+    color: #fff;
+    font-optical-sizing: auto;
+    font-style: normal;
+    font-variation-settings: "slnt" 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-style: solid;
+    padding-left: 0.5vw;
+    padding-right: 0.5vw;
+    font-family: Poppins;
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 33px;
+    text-align: center;
+    text-underline-position: from-font;
+    text-decoration-skip-ink: none;
+    height: 40px;
+    background: var(--inside-background);
+    border-radius: 9px;
+    min-width: 160px;
+    box-shadow: var(--inside-box-shadow);
+    border: var(--inside-border);
+}
+
+div#TUKeyDivInside::before {
+    content: "";
+    position: absolute;
+    inset: -4px;
+    border-radius: 10px;
+    z-index: -1;
+    background: conic-gradient(
+        from var(--angle),
+        var(--c2),
+        var(--background-animate-color) 0.1turn,
+        var(--background-animate-color) 0.15turn,
+        var(--c2) 0.25turn
+    );
+    animation: borderRotate var(--d) linear infinite forwards;
+    mask-composite: exclude;
+    margin: 4px;
+}
+
+div#TUKeyDivInside {
+    position: relative;
+    overflow: hidden;
+}
+#TUKeyDivInside span {
+    position: relative;
+    color: rgb(255, 255, 255);
+    font-optical-sizing: auto;
+    font-style: normal;
+    font-variation-settings: "slnt" 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding-left: 0.5vw;
+    padding-right: 0.5vw;
+    font-family: Poppins;
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 33px;
+    text-align: center;
+    text-underline-position: from-font;
+    text-decoration-skip-ink: none;
+    height: 40px;
+    width: 20px !important;
+    box-shadow: var(--inside-box-shadow);
+    background: var(--inside-background);
+    border-radius: 9px;
+    border: var(--inside-border);
+}
+
+div#TUKeyDivInside {
+    height: 60px;
+    width: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+}
+
+#TUTDiv h4 {
+    position: relative;
+    color: rgb(255, 255, 255);
+    font-optical-sizing: auto;
+    font-style: normal;
+    font-variation-settings: "slnt" 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding-left: 0.5vw;
+    padding-right: 0.5vw;
+    font-family: Poppins;
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 33px;
+    text-align: center;
+    text-underline-position: from-font;
+    text-decoration-skip-ink: none;
+    height: 40px;
+    width: 20px !important;
+    box-shadow: var(--inside-box-shadow);
+    background: var(--inside-background);
+    border-radius: 9px;
+    border: var(--inside-border);
+}
+
+#TUTDiv::before {
+    content: "";
+    position: absolute;
+    inset: -4px;
+    border-radius: 10px;
+    z-index: -1;
+    background: conic-gradient(
+        from var(--angle),
+        var(--c2),
+        var(--background-animate-color) 0.1turn,
+        var(--background-animate-color) 0.15turn,
+        var(--c2) 0.25turn
+    );
+    animation: borderRotate var(--d) linear infinite forwards;
+    mask-composite: exclude;
+    margin: 4px;
+}
+
+#TUTDiv {
+    position: relative;
+    overflow: hidden;
+}
+
+div#TUTDiv {
+    height: 60px;
+    width: fit-content;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+}
+
+#TUTDiv h4 {
+    width: 100% !important;
+    margin: 5px;
+}
+
+.textUIMultiple {
+    width: fit-content;
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.8vw;
+    position: absolute;
+    font-family: Poppins;
+    font-weight: 450;
+    left: 50%;
+    bottom: 5%;
+    transform: translateX(-50%);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.textUIItem {
+    width: fit-content;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: row;
+    gap: 0.5vw;
+    position: relative;
+    opacity: 0.6;
+    transform: scale(0.95);
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.textUIItem.selected {
+    opacity: 1;
+    transform: scale(1.02);
+}
+
+.textUIItemKey {
+    width: fit-content;
+    position: relative;
+    color: rgb(255, 255, 255);
+    font-family: Inter, sans-serif;
+    font-optical-sizing: auto;
+    font-weight: 600;
+    font-style: normal;
+    font-variation-settings: "slnt" 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.9vw;
+    padding-left: 0.15vw;
+    padding-right: 0.15vw;
+    height: 60px;
+    cursor: pointer;
+    border-width: 4px;
+    border-style: solid;
+    border-color: transparent;
+    border-radius: 10px;
+    outline: none;
+    background: transparent;
+    z-index: 1;
+    position: relative;
+    overflow: hidden;
+}
+
+.textUIItemKey::before {
+    content: "";
+    position: absolute;
+    inset: -4px;
+    border-radius: 10px;
+    z-index: -1;
+    background: conic-gradient(
+        from var(--angle),
+        var(--c2),
+        var(--background-animate-color) 0.1turn,
+        var(--background-animate-color) 0.15turn,
+        var(--c2) 0.25turn
+    );
+    mask-composite: exclude;
+    margin: 4px;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    animation: none;
+}
+
+.textUIItem.selected .textUIItemKey::before {
+    opacity: 1;
+    animation: borderRotate var(--d) linear infinite forwards;
+}
+
+.textUIItemKey {
+    width: 55px;
+}
+
+.textUIItemKeyInside {
+    position: relative;
+    color: rgb(255, 255, 255);
+    font-optical-sizing: auto;
+    font-style: normal;
+    font-variation-settings: "slnt" 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding-left: 0.5vw;
+    padding-right: 0.5vw;
+    font-family: Poppins;
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 33px;
+    text-align: center;
+    text-underline-position: from-font;
+    text-decoration-skip-ink: none;
+    height: 40px;
+    width: 20px !important;
+    box-shadow: var(--inside-box-shadow);
+    background: var(--inside-background);
+    border-radius: 9px;
+    border: var(--inside-border);
+}
+
+.textUIItemKeyInside span {
+    position: relative;
+    color: rgb(255, 255, 255);
+    font-optical-sizing: auto;
+    font-style: normal;
+    font-variation-settings: "slnt" 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: Poppins;
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 33px;
+    text-align: center;
+}
+
+.textUIItemText {
+    width: fit-content;
+    height: 60px;
+    position: relative;
+    color: #fff;
+    font-family: Poppins;
+    font-optical-sizing: auto;
+    font-weight: 600;
+    font-style: normal;
+    font-variation-settings: "slnt" 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.9vw;
+    padding-left: 0.15vw;
+    padding-right: 0.15vw;
+    border-radius: 10px;
+    cursor: pointer;
+    outline: none;
+    background: transparent;
+    z-index: 1;
+    position: relative;
+    overflow: hidden;
+}
+
+.textUIItemText::before {
+    content: "";
+    position: absolute;
+    inset: -4px;
+    border-radius: 10px;
+    z-index: -1;
+    background: conic-gradient(
+        from var(--angle),
+        var(--c2),
+        var(--background-animate-color) 0.1turn,
+        var(--background-animate-color) 0.15turn,
+        var(--c2) 0.25turn
+    );
+    mask-composite: exclude;
+    margin: 4px;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    animation: none;
+}
+
+.textUIItem.selected .textUIItemText::before {
+    opacity: 1;
+    animation: borderRotate var(--d) linear infinite forwards;
+}
+
+.textUIItemTextInside {
+    position: relative;
+    color: #fff;
+    font-optical-sizing: auto;
+    font-style: normal;
+    font-variation-settings: "slnt" 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-style: solid;
+    padding-left: 0.5vw;
+    padding-right: 0.5vw;
+    font-family: Poppins;
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 33px;
+    text-align: center;
+    text-underline-position: from-font;
+    text-decoration-skip-ink: none;
+    height: 40px;
+    background: var(--inside-background);
+    border-radius: 9px;
+    min-width: 160px;
+    box-shadow: var(--inside-box-shadow);
+    border: var(--inside-border);
+}
+
+.textUIItemTextInside h4 {
+    position: relative;
+    color: rgb(255, 255, 255);
+    font-optical-sizing: auto;
+    font-style: normal;
+    font-variation-settings: "slnt" 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: Poppins;
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 33px;
+    text-align: center;
+    margin: 0;
+    padding: 0;
+    width: 100%;
+}
